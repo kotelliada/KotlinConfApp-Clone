@@ -19,6 +19,18 @@ class ConferenceService(
     private val yearlyApi: YearlyApi,
     private val yearlyStorage: YearlyStorage
 ) {
+    suspend fun fetchSpeakers(): Result<List<Speaker>> {
+        val userId = applicationStorage.userId.first()
+
+        val conferenceData = yearlyApi.downloadConferenceData(userId)
+
+        return if (conferenceData is Result.Success) {
+            Result.Success(conferenceData.value.speakers)
+        } else {
+            val failure = conferenceData as Result.Failure
+            Result.Failure(failure.error)
+        }
+    }
 
     suspend fun acceptPrivacyNotice(): Result<Unit> {
         val userId = applicationStorage.userId.first()

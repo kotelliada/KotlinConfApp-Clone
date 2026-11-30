@@ -1,12 +1,10 @@
 package io.kotelliada.kotlinconf.home
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.arkivanov.decompose.extensions.compose.stack.Children
+import io.kotelliada.kotlinconf.speakers.SpeakersComponentUi
 import io.kotelliada.kotlinconf.ui.theme.PreviewHelper
 
 @Composable
@@ -14,8 +12,13 @@ fun HomeComponentUi(
     component: HomeComponent,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
-        Text("Home", modifier = Modifier.align(Alignment.Center))
+    Children(
+        stack = component.childStack,
+        modifier = modifier
+    ) {
+        when (val child = it.instance) {
+            is HomeComponent.Child.Speakers -> SpeakersComponentUi(component = child.component)
+        }
     }
 }
 

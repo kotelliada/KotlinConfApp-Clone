@@ -24,7 +24,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.kotelliada.kotlinconf.Speaker
@@ -56,6 +55,9 @@ fun SpeakersListComponentUi(
     val uiState by component.uiState.collectAsStateWithLifecycle()
 
     val gridState = rememberLazyGridState()
+
+    // TODO: Think about how to scroll to the top of the list
+    // only when searchState changes and do not reexecute after config changes.
 
     Column(
         modifier = modifier.fillMaxSize()

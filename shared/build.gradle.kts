@@ -79,6 +79,8 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.kermit)
             implementation(libs.kotlinx.coroutines.core)
+
+            implementation(libs.doistx.normalize)
         }
 
         commonTest.dependencies {

@@ -3,6 +3,7 @@ package io.kotelliada.kotlinconf.privacynotice
 import io.kotelliada.mvi.Middleware
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -13,7 +14,7 @@ class RejectPrivacyNoticeMiddleware :
 
     override fun bind(
         actions: Flow<PrivacyNoticeComponent.Action>,
-        state: Flow<UiState>,
+        state: StateFlow<UiState>,
         emitEffect: (PrivacyNoticeComponent.Effect) -> Unit
     ): Flow<PrivacyNoticeComponent.Action> {
         return actions

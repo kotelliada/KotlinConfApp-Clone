@@ -4,8 +4,10 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import io.kotelliada.kotlinconf.Conference
 import io.kotelliada.kotlinconf.utils.Result
 import io.ktor.client.HttpClient
+import io.ktor.client.call.body
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -26,6 +28,14 @@ class YearlyApi(
     private val year: Int = 2026
 ) {
     private val logger = globalLogger.withTag("YearlyApi")
+
+    suspend fun downloadConferenceData(userId: String): Result<Conference> {
+        return httpClient.safeApiCall(
+            logger = logger,
+            request = { get { apiUrl(userId, "conference") } },
+            onSuccessBodyParser = { body() }
+        )
+    }
 
     suspend fun acceptPrivacyNotice(userId: String): Result<Unit> {
         return httpClient.safeApiCall(

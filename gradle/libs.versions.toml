@@ -25,6 +25,7 @@ decompose = "3.5.0"
 essenty = "2.5.0"
 kotlinx-serialization-json = "1.11.0"
 kermit = "2.1.0"
+doistx-normalize = "1.3.3"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -71,6 +72,7 @@ essenty-lifecycle = { module = "com.arkivanov.essenty:lifecycle", version.ref = 
 essenty-stateKeeper = { module = "com.arkivanov.essenty:state-keeper", version.ref = "essenty" }
 essenty-lifecycleCoroutines = { module = "com.arkivanov.essenty:lifecycle-coroutines", version.ref = "essenty" }
 kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
+doistx-normalize = { module = "com.doist.x:normalize", version.ref = "doistx-normalize" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
