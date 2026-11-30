@@ -13,7 +13,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -56,8 +60,19 @@ fun SpeakersListComponentUi(
 
     val gridState = rememberLazyGridState()
 
-    // TODO: Think about how to scroll to the top of the list
-    // only when searchState changes and do not reexecute after config changes.
+    val activeQuery = uiState.searchText
+        .takeIf { uiState.searchState == MainHeaderContainerState.Search }
+
+    var lastHandledQuery by rememberSaveable { mutableStateOf(activeQuery) }
+
+    LaunchedEffect(activeQuery) {
+        if (activeQuery != lastHandledQuery) {
+            lastHandledQuery = activeQuery
+            if (activeQuery != null) {
+                gridState.requestScrollToItem(0)
+            }
+        }
+    }
 
     Column(
         modifier = modifier.fillMaxSize()
