@@ -7,6 +7,7 @@ import io.kotelliada.kotlinconf.ConferenceService
 import io.kotelliada.kotlinconf.ui.components.MainHeaderContainerState
 import io.kotelliada.mvi.Reducer
 import io.kotelliada.mvi.Store
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.coroutines.SupervisorJob
@@ -16,11 +17,16 @@ import kotlinx.coroutines.flow.StateFlow
 class DefaultSpeakersListComponent(
     componentContext: ComponentContext,
     private val mainDispatcher: MainCoroutineDispatcher,
+    defaultDispatcher: CoroutineDispatcher,
     private val conferenceService: ConferenceService,
 ): ComponentContext by componentContext, SpeakersListComponent {
 
     private val retainedLogic = instanceKeeper.getOrCreate {
-        RetainedLogic(mainDispatcher, conferenceService)
+        RetainedLogic(
+            mainDispatcher = mainDispatcher,
+            defaultDispatcher = defaultDispatcher,
+            conferenceService = conferenceService
+        )
     }
 
     override val uiState: StateFlow<UiState> = retainedLogic.store.state
@@ -51,6 +57,7 @@ class DefaultSpeakersListComponent(
 
 private class RetainedLogic(
     mainDispatcher: MainCoroutineDispatcher,
+    defaultDispatcher: CoroutineDispatcher,
     conferenceService: ConferenceService
 ) : InstanceKeeper.Instance {
 
@@ -60,7 +67,7 @@ private class RetainedLogic(
         reducer = SpeakersListReducer(),
         middlewares = listOf(
             LoadSpeakersMiddleware(conferenceService),
-            SearchSpeakersMiddleware()
+            SearchSpeakersMiddleware(defaultDispatcher)
         ),
         coroutineScope = coroutineScope,
         mainDispatcher = mainDispatcher,
@@ -105,7 +112,10 @@ class SpeakersListReducer : Reducer<UiState, SpeakersListComponent.Action> {
 
             is SpeakersListComponent.UiAction.SearchIconClicked -> {
                 if (!state.isLoading && !state.isError) {
-                    state.copy(searchState = MainHeaderContainerState.Search)
+                    state.copy(
+                        searchState = MainHeaderContainerState.Search,
+                        searchText = ""
+                    )
                 } else {
                     state
                 }

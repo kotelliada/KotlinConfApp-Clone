@@ -8,12 +8,14 @@ import com.arkivanov.decompose.value.Value
 import io.kotelliada.kotlinconf.ConferenceService
 import io.kotelliada.kotlinconf.speakers.list.DefaultSpeakersListComponent
 import io.kotelliada.kotlinconf.speakers.list.SpeakersListComponent
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.serialization.Serializable
 
 class DefaultSpeakersComponent(
     componentContext: ComponentContext,
     private val mainDispatcher: MainCoroutineDispatcher,
+    private val defaultDispatcher: CoroutineDispatcher,
     private val conferenceService: ConferenceService
 ) : ComponentContext by componentContext, SpeakersComponent {
 
@@ -44,9 +46,10 @@ class DefaultSpeakersComponent(
         componentContext: ComponentContext
     ): SpeakersListComponent {
         return DefaultSpeakersListComponent(
-            componentContext,
-            mainDispatcher,
-            conferenceService
+            componentContext = componentContext,
+            mainDispatcher = mainDispatcher,
+            defaultDispatcher = defaultDispatcher,
+            conferenceService = conferenceService
         )
     }
 

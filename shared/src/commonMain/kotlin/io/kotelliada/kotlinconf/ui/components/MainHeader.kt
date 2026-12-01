@@ -79,10 +79,7 @@ fun MainHeaderSearchBar(
     ) {
         TopMenuButton(
             icon = Res.drawable.arrow_left_24,
-            onClick = {
-                onCloseClicked()
-                onSearchValueChanged("")
-            },
+            onClick = { onCloseClicked() },
             contentDescription = stringResource(Res.string.main_header_back)
         )
 
@@ -107,7 +104,6 @@ fun MainHeaderSearchBar(
             TopMenuButton(
                 icon = Res.drawable.close_24,
                 onClick = {
-                    onSearchValueChanged("")
                     onClearClicked()
                     focusRequester.requestFocus()
                 },

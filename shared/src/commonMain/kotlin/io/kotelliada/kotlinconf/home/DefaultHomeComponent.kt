@@ -55,9 +55,10 @@ class DefaultHomeComponent(
         componentContext: ComponentContext
     ): SpeakersComponent {
         return DefaultSpeakersComponent(
-            componentContext,
-            appGraph.mainDispatcher,
-            appGraph.conferenceService
+            componentContext = componentContext,
+            mainDispatcher = appGraph.mainDispatcher,
+            defaultDispatcher = appGraph.defaultDispatcher,
+            conferenceService = appGraph.conferenceService
         )
     }
 
