@@ -4,6 +4,7 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
 import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.SpeakerId
 import io.kotelliada.kotlinconf.ui.components.MainHeaderContainerState
 import io.kotelliada.mvi.Reducer
 import io.kotelliada.mvi.Store
@@ -19,6 +20,7 @@ class DefaultSpeakersListComponent(
     private val mainDispatcher: MainCoroutineDispatcher,
     defaultDispatcher: CoroutineDispatcher,
     private val conferenceService: ConferenceService,
+    private val onSpeakerClick: (SpeakerId) -> Unit
 ): ComponentContext by componentContext, SpeakersListComponent {
 
     private val retainedLogic = instanceKeeper.getOrCreate {
@@ -52,6 +54,7 @@ class DefaultSpeakersListComponent(
     }
 
     override fun onSpeakerClicked(speaker: SpeakerWithHighlights) {
+        onSpeakerClick(speaker.speaker.id)
     }
 }
 

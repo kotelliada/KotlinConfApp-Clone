@@ -4,8 +4,13 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
+import com.arkivanov.decompose.router.stack.pop
+import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
 import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.SpeakerId
+import io.kotelliada.kotlinconf.speakers.details.DefaultSpeakerDetailsComponent
+import io.kotelliada.kotlinconf.speakers.details.SpeakerDetailsComponent
 import io.kotelliada.kotlinconf.speakers.list.DefaultSpeakersListComponent
 import io.kotelliada.kotlinconf.speakers.list.SpeakersListComponent
 import kotlinx.coroutines.CoroutineDispatcher
@@ -38,7 +43,13 @@ class DefaultSpeakersComponent(
             is Config.List -> SpeakersComponent.Child.SpeakersList(
                 createSpeakersListComponent(componentContext)
             )
-            else -> throw NotImplementedError("")
+
+            is Config.Details -> SpeakersComponent.Child.SpeakerDetails(
+                createSpeakerDetailsComponent(
+                    componentContext,
+                    config.speakerId
+                ),
+            )
         }
     }
 
@@ -49,7 +60,23 @@ class DefaultSpeakersComponent(
             componentContext = componentContext,
             mainDispatcher = mainDispatcher,
             defaultDispatcher = defaultDispatcher,
-            conferenceService = conferenceService
+            conferenceService = conferenceService,
+            onSpeakerClick = { speakerId: SpeakerId ->
+                navigation.pushNew(Config.Details(speakerId))
+            }
+        )
+    }
+
+    private fun createSpeakerDetailsComponent(
+        componentContext: ComponentContext,
+        speakerId: SpeakerId
+    ): SpeakerDetailsComponent {
+        return DefaultSpeakerDetailsComponent(
+            componentContext = componentContext,
+            speakerId = speakerId,
+            mainDispatcher = mainDispatcher,
+            conferenceService = conferenceService,
+            onBackClick = { navigation.pop() }
         )
     }
 
@@ -59,6 +86,6 @@ class DefaultSpeakersComponent(
         data object List : Config()
 
         @Serializable
-        data object Details : Config()
+        data class Details(val speakerId: SpeakerId) : Config()
     }
 }

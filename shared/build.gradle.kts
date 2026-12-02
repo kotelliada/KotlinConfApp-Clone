@@ -81,6 +81,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
 
             implementation(libs.doistx.normalize)
+            implementation(libs.kotlinx.datetime)
         }
 
         commonTest.dependencies {

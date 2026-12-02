@@ -1,13 +1,26 @@
 package io.kotelliada.kotlinconf
 
+import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonIgnoreUnknownKeys
 import kotlin.jvm.JvmInline
 
 @Serializable
-@JsonIgnoreUnknownKeys
 class Conference(
+    val sessions: List<Session> = emptyList(),
     val speakers: List<Speaker> = emptyList()
+)
+
+@Serializable
+class Session(
+    val id: SessionId,
+    val title: String,
+    val description: String,
+    val speakerIds: List<SpeakerId>,
+    val location: String,
+    val startsAt: LocalDateTime,
+    val endsAt: LocalDateTime,
+    val tags: List<String>? = null,
+    val videoUrl: String? = null
 )
 
 @Serializable
@@ -22,3 +35,7 @@ class Speaker(
 @Serializable
 @JvmInline
 value class SpeakerId(val id: String)
+
+@Serializable
+@JvmInline
+value class SessionId(val id: String)

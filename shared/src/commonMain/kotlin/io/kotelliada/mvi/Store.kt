@@ -50,7 +50,7 @@ class Store<Action, State, Effect>(
     }
 
     fun acceptAction(action: Action) {
-        coroutineScope.launch(mainDispatcher) {
+        coroutineScope.launch(mainDispatcher.immediate) {
             actions.emit(action)
         }
     }

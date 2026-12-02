@@ -1,6 +1,5 @@
 package io.kotelliada.kotlinconf.speakers.list
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,7 +75,6 @@ fun SpeakersListComponentUi(
 
     Column(
         modifier = modifier.fillMaxSize()
-            .background(color = KotlinConfTheme.colors.mainBackground)
     ) {
         MainHeaderContainer(
             state = uiState.searchState,
