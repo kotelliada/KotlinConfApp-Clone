@@ -2,6 +2,12 @@
     <!-- Common -->
     <string name="loading">Loading…</string>
 
+    <string name="nav_destination_info">Info</string>
+    <string name="nav_destination_schedule">Schedule</string>
+    <string name="nav_destination_speakers">Speakers</string>
+    <string name="nav_destination_map">Map</string>
+    <string name="nav_destination_golden_kodee">Golden Kodee</string>
+
     <!-- Actions -->
     <string name="action_error_reload">Reload</string>
     <string name="action_close">Close</string>
