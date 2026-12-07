@@ -64,6 +64,7 @@ kotlin {
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor3)
+            implementation(libs.coil.svg)
 
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.contentNegotiation)

@@ -32,4 +32,15 @@ We will process your data in accordance with the App Privacy Notice. You can adj
         <item quantity="one">%1$d speaker found</item>
         <item quantity="other">%1$d speakers found</item>
     </plurals>
+
+    <string name="info_title">Info</string>
+    <string name="info_link_about_conf">About the conference</string>
+    <string name="info_link_how_to_find_venue">How to find the venue</string>
+    <string name="info_link_about_app">About the app</string>
+    <string name="info_link_settings">Settings</string>
+    <string name="info_link_partners">Our partners</string>
+    <string name="info_link_code_of_conduct">Code of conduct</string>
+    <string name="info_link_description_twitter">Twitter</string>
+    <string name="info_link_description_slack">Slack</string>
+    <string name="info_link_description_bluesky">Bluesky</string>
 </resources>

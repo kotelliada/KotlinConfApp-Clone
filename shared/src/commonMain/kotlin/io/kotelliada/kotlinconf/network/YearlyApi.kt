@@ -5,6 +5,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.kotelliada.kotlinconf.Conference
+import io.kotelliada.kotlinconf.ConferenceInfo
 import io.kotelliada.kotlinconf.utils.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -34,6 +35,14 @@ class YearlyApi(
         return httpClient.safeApiCall(
             logger = logger,
             request = { get { apiUrl(userId, "conference") } },
+            onSuccessBodyParser = { body() }
+        )
+    }
+
+    suspend fun downloadConferenceInfo(userId: String): Result<ConferenceInfo> {
+        return httpClient.safeApiCall(
+            logger = logger,
+            request = { get { apiUrl(userId, "conference-info") } },
             onSuccessBodyParser = { body() }
         )
     }

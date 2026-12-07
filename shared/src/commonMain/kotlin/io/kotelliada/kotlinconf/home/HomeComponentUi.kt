@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
+import io.kotelliada.kotlinconf.info.InfoComponentUi
 import io.kotelliada.kotlinconf.speakers.SpeakersComponentUi
 import io.kotelliada.kotlinconf.ui.components.BottomNavigation
 import io.kotelliada.kotlinconf.ui.components.Text
@@ -41,9 +42,7 @@ fun HomeComponentUi(
                     ComingSoonScreen("Map")
                 }
 
-                is HomeComponent.Child.Info -> {
-                    ComingSoonScreen("Info")
-                }
+                is HomeComponent.Child.Info -> InfoComponentUi()
             }
         }
 
