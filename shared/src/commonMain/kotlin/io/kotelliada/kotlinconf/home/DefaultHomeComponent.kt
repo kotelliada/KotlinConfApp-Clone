@@ -7,6 +7,8 @@ import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.value.Value
 import io.kotelliada.kotlinconf.di.AppGraph
+import io.kotelliada.kotlinconf.info.DefaultInfoComponent
+import io.kotelliada.kotlinconf.info.InfoComponent
 import io.kotelliada.kotlinconf.speakers.DefaultSpeakersComponent
 import io.kotelliada.kotlinconf.speakers.SpeakersComponent
 import io.kotelliada.kotlinconf.ui.components.MainNavDestination
@@ -75,7 +77,9 @@ class DefaultHomeComponent(
 
             is Config.Map -> HomeComponent.Child.Map()
 
-            is Config.Info -> HomeComponent.Child.Info()
+            is Config.Info -> HomeComponent.Child.Info(
+                createInfoComponent(componentContext)
+            )
         }
     }
 
@@ -88,6 +92,12 @@ class DefaultHomeComponent(
             defaultDispatcher = appGraph.defaultDispatcher,
             conferenceService = appGraph.conferenceService
         )
+    }
+
+    private fun createInfoComponent(
+        componentContext: ComponentContext
+    ): InfoComponent {
+        return DefaultInfoComponent(componentContext = componentContext)
     }
 
     @Serializable

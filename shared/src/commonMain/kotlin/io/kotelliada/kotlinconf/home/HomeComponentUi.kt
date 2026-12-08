@@ -42,7 +42,7 @@ fun HomeComponentUi(
                     ComingSoonScreen("Map")
                 }
 
-                is HomeComponent.Child.Info -> InfoComponentUi()
+                is HomeComponent.Child.Info -> InfoComponentUi(component = child.component)
             }
         }
 
