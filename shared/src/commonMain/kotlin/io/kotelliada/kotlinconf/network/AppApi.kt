@@ -5,6 +5,7 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.kotelliada.kotlinconf.AppConfig
+import io.kotelliada.kotlinconf.di.ServerUrl
 import io.kotelliada.kotlinconf.utils.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -19,7 +20,7 @@ import io.ktor.http.takeFrom
 @SingleIn(AppScope::class)
 class AppApi(
     private val httpClient: HttpClient,
-    private val baseUrl: String = "http://127.0.0.1:8080",
+    @ServerUrl private val baseUrl: String,
     private val globalLogger: Logger,
 ) {
 

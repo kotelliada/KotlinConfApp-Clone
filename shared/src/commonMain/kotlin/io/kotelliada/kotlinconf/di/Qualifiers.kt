@@ -7,3 +7,6 @@ annotation class IoDispatcher
 
 @Qualifier
 annotation class DefaultDispatcher
+
+@Qualifier
+annotation class ServerUrl

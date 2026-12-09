@@ -12,7 +12,9 @@ class KotlinConfApplication : Application() {
         createGraphFactory<AppGraph.Factory>()
             .create(
                 dataStoreFactory = DataStoreFactory(this),
-                ioDispatcher = Dispatchers.IO
+                ioDispatcher = Dispatchers.IO,
+                serverUrl = "http://192.168.100.84:8080", // A device in LAN
+                // serverUrl = "http://10.0.2.2:8080", // Android Emulator
             )
     }
 }

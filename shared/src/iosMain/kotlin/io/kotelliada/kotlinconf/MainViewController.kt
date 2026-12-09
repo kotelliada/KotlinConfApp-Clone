@@ -11,7 +11,8 @@ import kotlinx.coroutines.IO
 val iosAppGraph = createGraphFactory<AppGraph.Factory>()
     .create(
         dataStoreFactory = DataStoreFactory(),
-        ioDispatcher = Dispatchers.IO
+        ioDispatcher = Dispatchers.IO,
+        serverUrl = "http://127.0.0.1:8080" // iOS Simulator
     )
 
 fun MainViewController(rootComponent: RootComponent) = ComposeUIViewController {

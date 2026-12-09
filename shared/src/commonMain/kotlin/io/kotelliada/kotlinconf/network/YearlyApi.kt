@@ -6,6 +6,7 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.kotelliada.kotlinconf.Conference
 import io.kotelliada.kotlinconf.ConferenceInfo
+import io.kotelliada.kotlinconf.di.ServerUrl
 import io.kotelliada.kotlinconf.utils.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -23,9 +24,7 @@ import io.ktor.http.takeFrom
 @SingleIn(AppScope::class)
 class YearlyApi(
     private val httpClient: HttpClient,
-    private val baseUrl: String = "http://127.0.0.1:8080", // iOS Simulator & Desktop
-    // private val baseUrl: String = "http://10.0.2.2:8080", // Android Emulator
-    // private val baseUrl: String = "http://192.168.100.84:8080", // A device in LAN
+    @ServerUrl private val baseUrl: String,
     private val globalLogger: Logger,
     private val year: Int = 2026
 ) {

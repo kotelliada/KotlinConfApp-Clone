@@ -27,7 +27,8 @@ interface AppGraph {
     interface Factory {
         fun create(
             @Provides dataStoreFactory: DataStoreFactory,
-            @Provides @IoDispatcher ioDispatcher: CoroutineDispatcher
+            @Provides @IoDispatcher ioDispatcher: CoroutineDispatcher,
+            @Provides @ServerUrl serverUrl: String
         ): AppGraph
     }
 }
