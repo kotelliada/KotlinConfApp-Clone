@@ -22,11 +22,11 @@ import kotlinx.serialization.SerializationException
 
 internal suspend fun <T> HttpClient.safeApiCall(
     logger: Logger,
-    request: suspend HttpClient.() -> HttpResponse,
-    onSuccessBodyParser: suspend HttpResponse.() -> T
+    request: suspend (HttpClient) -> HttpResponse,
+    onSuccessBodyParser: suspend (HttpResponse) -> T
 ): Result<T> {
     try {
-        val response = request()
+        val response = request(this)
 
         return if (response.status.isSuccess()) {
             val parsedBody = onSuccessBodyParser(response)

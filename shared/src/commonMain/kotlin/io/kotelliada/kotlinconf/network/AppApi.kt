@@ -26,8 +26,8 @@ class AppApi(
     suspend fun fetchAppConfig(): Result<AppConfig> {
         return httpClient.safeApiCall(
             logger = globalLogger,
-            request = { get { apiUrl("config") } },
-            onSuccessBodyParser = { body() },
+            request = { client -> client.get { apiUrl("config") } },
+            onSuccessBodyParser = { response -> response.body() },
         )
     }
 

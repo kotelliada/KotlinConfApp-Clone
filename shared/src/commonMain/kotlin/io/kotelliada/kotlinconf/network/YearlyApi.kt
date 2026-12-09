@@ -34,24 +34,24 @@ class YearlyApi(
     suspend fun downloadConferenceData(userId: String): Result<Conference> {
         return httpClient.safeApiCall(
             logger = logger,
-            request = { get { apiUrl(userId, "conference") } },
-            onSuccessBodyParser = { body() }
+            request = { client -> client.get { apiUrl(userId, "conference") } },
+            onSuccessBodyParser = { response -> response.body() }
         )
     }
 
     suspend fun downloadConferenceInfo(userId: String): Result<ConferenceInfo> {
         return httpClient.safeApiCall(
             logger = logger,
-            request = { get { apiUrl(userId, "conference-info") } },
-            onSuccessBodyParser = { body() }
+            request = { client -> client.get { apiUrl(userId, "conference-info") } },
+            onSuccessBodyParser = { response -> response.body() }
         )
     }
 
     suspend fun acceptPrivacyNotice(userId: String): Result<Unit> {
         return httpClient.safeApiCall(
             logger = logger,
-            request = {
-                post {
+            request = { client ->
+                client.post {
                     apiUrl(userId, "sign")
                     setBody(userId)
                 }
@@ -63,8 +63,8 @@ class YearlyApi(
     suspend fun downloadAsset(userId: String, path: String): Result<String> {
         return httpClient.safeApiCall(
             logger = logger,
-            request = { get { apiUrl(userId, path) } },
-            onSuccessBodyParser = { bodyAsText() }
+            request = { client -> client.get { apiUrl(userId, path) } },
+            onSuccessBodyParser = { response -> response.bodyAsText() }
         )
     }
 
