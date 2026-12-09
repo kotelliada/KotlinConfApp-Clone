@@ -17,26 +17,14 @@ import io.kotelliada.kotlinconf.ui.components.idKodee
 import io.kotelliada.kotlinconf.ui.components.idMap
 import io.kotelliada.kotlinconf.ui.components.idSchedule
 import io.kotelliada.kotlinconf.ui.components.idSpeakers
-import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 class DefaultHomeComponent(
     componentContext: ComponentContext,
-    launchOnboarding: () -> Unit,
     private val appGraph: AppGraph,
 ) : HomeComponent, ComponentContext by componentContext {
 
     private val logger = appGraph.globalLogger.withTag("HomeComponent")
-
-    init {
-        appGraph.appCoroutineScope.launch(appGraph.mainDispatcher.immediate) {
-            val isOnboardingComplete = appGraph.conferenceService.isOnboardingComplete()
-            logger.d { "Is onboarding complete: $isOnboardingComplete" }
-            if (!isOnboardingComplete) {
-                launchOnboarding()
-            }
-        }
-    }
 
     private val navigation = StackNavigation<Config>()
 

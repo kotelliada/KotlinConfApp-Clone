@@ -1,6 +1,7 @@
 <resources>
     <!-- Common -->
     <string name="loading">Loading…</string>
+    <string name="loading_app_config">Loading app config</string>
 
     <string name="nav_destination_info">Info</string>
     <string name="nav_destination_schedule">Schedule</string>

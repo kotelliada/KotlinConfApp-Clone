@@ -3,6 +3,7 @@ package io.kotelliada.kotlinconf
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
+import io.kotelliada.kotlinconf.network.AppApi
 import io.kotelliada.kotlinconf.network.YearlyApi
 import io.kotelliada.kotlinconf.storage.ApplicationStorage
 import io.kotelliada.kotlinconf.storage.YearlyStorage
@@ -16,9 +17,15 @@ import kotlinx.coroutines.flow.first
 @Inject
 class ConferenceService(
     private val applicationStorage: ApplicationStorage,
+    private val appApi: AppApi,
     private val yearlyApi: YearlyApi,
     private val yearlyStorage: YearlyStorage
 ) {
+
+    suspend fun fetchAppConfig(): Result<AppConfig> {
+        return appApi.fetchAppConfig()
+    }
+
     suspend fun fetchSpeakers(): Result<List<Speaker>> {
         val userId = applicationStorage.userId.first()
 

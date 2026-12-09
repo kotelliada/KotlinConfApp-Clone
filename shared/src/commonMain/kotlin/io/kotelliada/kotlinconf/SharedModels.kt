@@ -43,3 +43,9 @@ value class SessionId(val id: String)
 @Serializable
 @JvmInline
 value class PartnerId(val id: String)
+
+@Serializable
+data class AppConfig(
+    val currentYear: Int,
+    val supportedYears: List<Int>,
+)

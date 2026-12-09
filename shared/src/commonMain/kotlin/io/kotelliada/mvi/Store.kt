@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -39,12 +38,13 @@ class Store<Action, State, Effect>(
                 }
             }
 
-            launch(start = CoroutineStart.UNDISPATCHED) {
-                middlewares.map { it.bind(actions, state, ::emitEffect) }
-                    .merge()
-                    .collect { action ->
-                        actions.emit(action)
-                    }
+            for (middleware in middlewares) {
+                launch(start = CoroutineStart.UNDISPATCHED) {
+                    middleware.bind(actions, state, ::emitEffect)
+                        .collect { action ->
+                            actions.emit(action)
+                        }
+                }
             }
         }
     }

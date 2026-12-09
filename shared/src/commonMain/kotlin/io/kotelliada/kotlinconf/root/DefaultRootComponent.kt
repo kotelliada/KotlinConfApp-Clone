@@ -6,6 +6,8 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
+import io.kotelliada.kotlinconf.appinitialization.AppInitializationComponent
+import io.kotelliada.kotlinconf.appinitialization.DefaultAppInitializationComponent
 import io.kotelliada.kotlinconf.di.AppGraph
 import io.kotelliada.kotlinconf.home.DefaultHomeComponent
 import io.kotelliada.kotlinconf.home.HomeComponent
@@ -27,7 +29,7 @@ class DefaultRootComponent(
         childStack(
             source = navigation,
             serializer = Config.serializer(),
-            initialConfiguration = Config.Home,
+            initialConfiguration = Config.AppInitialization,
             handleBackButton = true,
             childFactory = ::createChild
         )
@@ -47,8 +49,13 @@ class DefaultRootComponent(
     ): RootComponent.Child {
         return when (config) {
             is Home -> RootComponent.Child.Home(createHomeComponent(componentContext))
+
             is Onboarding -> RootComponent.Child.Onboarding(
                 createOnboardingComponent(componentContext)
+            )
+
+            is Config.AppInitialization -> RootComponent.Child.AppInitialization(
+                createAppInitializationComponent(componentContext)
             )
         }
     }
@@ -56,11 +63,7 @@ class DefaultRootComponent(
     private fun createHomeComponent(componentContext: ComponentContext): HomeComponent {
         return DefaultHomeComponent(
             componentContext = componentContext,
-            appGraph = appGraph,
-            launchOnboarding = {
-                logger.d { "Requested to launch onboarding from HomeComponent" }
-                navigation.replaceAll(Config.Onboarding)
-            }
+            appGraph = appGraph
         )
     }
 
@@ -80,6 +83,22 @@ class DefaultRootComponent(
         )
     }
 
+    private fun createAppInitializationComponent(
+        componentContext: ComponentContext
+    ): AppInitializationComponent {
+        return DefaultAppInitializationComponent(
+            componentContext = componentContext,
+            appGraph = appGraph,
+            appConfigLoaded = { currentYear, isOnboardingComplete ->
+                if (isOnboardingComplete) {
+                    navigation.replaceAll(Config.Home)
+                } else {
+                    navigation.replaceAll(Config.Onboarding)
+                }
+            }
+        )
+    }
+
     @Serializable
     private sealed class Config {
         @Serializable
@@ -87,5 +106,8 @@ class DefaultRootComponent(
 
         @Serializable
         data object Onboarding : Config()
+
+        @Serializable
+        data object AppInitialization : Config()
     }
 }
