@@ -7,8 +7,8 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
-import io.kotelliada.kotlinconf.ConferenceService
 import io.kotelliada.kotlinconf.SpeakerId
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.speakers.details.DefaultSpeakerDetailsComponent
 import io.kotelliada.kotlinconf.speakers.details.SpeakerDetailsComponent
 import io.kotelliada.kotlinconf.speakers.list.DefaultSpeakersListComponent
@@ -21,7 +21,7 @@ class DefaultSpeakersComponent(
     componentContext: ComponentContext,
     private val mainDispatcher: MainCoroutineDispatcher,
     private val defaultDispatcher: CoroutineDispatcher,
-    private val conferenceService: ConferenceService
+    private val yearlyService: YearlyService
 ) : ComponentContext by componentContext, SpeakersComponent {
 
     private val navigation = StackNavigation<Config>()
@@ -60,7 +60,7 @@ class DefaultSpeakersComponent(
             componentContext = componentContext,
             mainDispatcher = mainDispatcher,
             defaultDispatcher = defaultDispatcher,
-            conferenceService = conferenceService,
+            yearlyService = yearlyService,
             onSpeakerClick = { speakerId: SpeakerId ->
                 navigation.pushNew(Config.Details(speakerId))
             }
@@ -75,7 +75,7 @@ class DefaultSpeakersComponent(
             componentContext = componentContext,
             speakerId = speakerId,
             mainDispatcher = mainDispatcher,
-            conferenceService = conferenceService,
+            yearlyService = yearlyService,
             onBackClick = { navigation.pop() }
         )
     }

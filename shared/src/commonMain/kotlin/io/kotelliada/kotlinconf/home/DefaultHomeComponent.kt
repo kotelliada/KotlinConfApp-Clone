@@ -7,6 +7,7 @@ import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.value.Value
 import io.kotelliada.kotlinconf.di.AppGraph
+import io.kotelliada.kotlinconf.di.YearlyGraph
 import io.kotelliada.kotlinconf.info.DefaultInfoComponent
 import io.kotelliada.kotlinconf.info.InfoComponent
 import io.kotelliada.kotlinconf.speakers.DefaultSpeakersComponent
@@ -22,6 +23,7 @@ import kotlinx.serialization.Serializable
 class DefaultHomeComponent(
     componentContext: ComponentContext,
     private val appGraph: AppGraph,
+    private val yearlyGraph: YearlyGraph,
 ) : HomeComponent, ComponentContext by componentContext {
 
     private val logger = appGraph.globalLogger.withTag("HomeComponent")
@@ -78,7 +80,7 @@ class DefaultHomeComponent(
             componentContext = componentContext,
             mainDispatcher = appGraph.mainDispatcher,
             defaultDispatcher = appGraph.defaultDispatcher,
-            conferenceService = appGraph.conferenceService
+            yearlyService = yearlyGraph.yearlyService
         )
     }
 

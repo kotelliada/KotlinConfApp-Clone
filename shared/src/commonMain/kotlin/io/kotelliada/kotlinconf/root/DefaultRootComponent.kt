@@ -6,14 +6,16 @@ import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.replaceAll
 import com.arkivanov.decompose.value.Value
+import com.arkivanov.essenty.instancekeeper.InstanceKeeper
+import com.arkivanov.essenty.instancekeeper.getOrCreate
 import io.kotelliada.kotlinconf.appinitialization.AppInitializationComponent
 import io.kotelliada.kotlinconf.appinitialization.DefaultAppInitializationComponent
 import io.kotelliada.kotlinconf.di.AppGraph
+import io.kotelliada.kotlinconf.di.YearlyGraph
 import io.kotelliada.kotlinconf.home.DefaultHomeComponent
 import io.kotelliada.kotlinconf.home.HomeComponent
 import io.kotelliada.kotlinconf.onboarding.DefaultOnboardingComponent
 import io.kotelliada.kotlinconf.onboarding.OnboardingComponent
-import io.kotelliada.kotlinconf.utils.ComponentLifecycleLogger
 import kotlinx.serialization.Serializable
 
 class DefaultRootComponent(
@@ -22,6 +24,13 @@ class DefaultRootComponent(
 ) : RootComponent, ComponentContext by componentContext {
 
     private val logger = appGraph.globalLogger.withTag("RootComponent")
+
+    private var yearHolder: YearHolder? = stateKeeper.consume(
+        key = "CURRENT_YEAR",
+        strategy = YearHolder.serializer()
+    )
+
+    private val yearlyGraphHolder = instanceKeeper.getOrCreate { YearlyGraphHolder() }
 
     private val navigation = StackNavigation<Config>()
 
@@ -35,12 +44,10 @@ class DefaultRootComponent(
         )
 
     init {
-        val componentLifecycleLogger =
-            ComponentLifecycleLogger("RootComponent") { message ->
-                logger.d { message }
-            }
-
-        lifecycle.subscribe(componentLifecycleLogger)
+        stateKeeper.register(key = "CURRENT_YEAR", strategy = YearHolder.serializer()) {
+            logger.d { "Saving current year: ${yearHolder?.year ?: "null"}" }
+            yearHolder // Called when it's time to save the state
+        }
     }
 
     private fun createChild(
@@ -63,7 +70,8 @@ class DefaultRootComponent(
     private fun createHomeComponent(componentContext: ComponentContext): HomeComponent {
         return DefaultHomeComponent(
             componentContext = componentContext,
-            appGraph = appGraph
+            appGraph = appGraph,
+            yearlyGraph = yearlyGraphHolder.getOrCreate(yearHolder, appGraph)
         )
     }
 
@@ -73,6 +81,7 @@ class DefaultRootComponent(
         return DefaultOnboardingComponent(
             componentContext = componentContext,
             conferenceService = appGraph.conferenceService,
+            yearlyService = yearlyGraphHolder.getOrCreate(yearHolder, appGraph).yearlyService,
             mainDispatcher = appGraph.mainDispatcher,
             defaultDispatcher = appGraph.defaultDispatcher,
             globalLogger = appGraph.globalLogger,
@@ -90,6 +99,12 @@ class DefaultRootComponent(
             componentContext = componentContext,
             appGraph = appGraph,
             appConfigLoaded = { currentYear, isOnboardingComplete ->
+                yearHolder = YearHolder(currentYear)
+                val yearlyGraph = appGraph.yearlyGraphFactory.createYearlyGraph(currentYear)
+                yearlyGraphHolder.setYearlyGraph(yearlyGraph)
+
+                logger.d { "A new YearlyGraph was created after app initialization: $currentYear" }
+
                 if (isOnboardingComplete) {
                     navigation.replaceAll(Config.Home)
                 } else {
@@ -109,5 +124,24 @@ class DefaultRootComponent(
 
         @Serializable
         data object AppInitialization : Config()
+    }
+
+    @Serializable
+    private class YearHolder(val year: Int)
+
+    private class YearlyGraphHolder : InstanceKeeper.Instance {
+        private var yearlyGraph: YearlyGraph? = null
+
+        fun setYearlyGraph(yearlyGraph: YearlyGraph) {
+            this.yearlyGraph = yearlyGraph
+        }
+
+        fun getOrCreate(yearHolder: YearHolder?, appGraph: AppGraph): YearlyGraph {
+            if (yearlyGraph == null) {
+                yearlyGraph = appGraph.yearlyGraphFactory.createYearlyGraph(yearHolder!!.year)
+            }
+
+            return yearlyGraph!!
+        }
     }
 }

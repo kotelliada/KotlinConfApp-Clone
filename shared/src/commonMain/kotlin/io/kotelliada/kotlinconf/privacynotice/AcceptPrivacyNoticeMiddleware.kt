@@ -1,6 +1,6 @@
 package io.kotelliada.kotlinconf.privacynotice
 
-import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.utils.Result
 import io.kotelliada.mvi.Middleware
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flow
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AcceptPrivacyNoticeMiddleware(
-    private val conferenceService: ConferenceService
+    private val yearlyService: YearlyService,
 ): Middleware<PrivacyNoticeComponent.Action, UiState, PrivacyNoticeComponent.Effect> {
 
     override fun bind(
@@ -26,7 +26,7 @@ class AcceptPrivacyNoticeMiddleware(
                 flow {
                     emit(PrivacyNoticeComponent.InternalAction.AcceptingPrivacyStarted())
 
-                    val result = conferenceService.acceptPrivacyNotice()
+                    val result = yearlyService.acceptPrivacyNotice()
 
                     if (result is Result.Success) {
                         emitEffect(PrivacyNoticeComponent.Effect.PrivacyAccepted())

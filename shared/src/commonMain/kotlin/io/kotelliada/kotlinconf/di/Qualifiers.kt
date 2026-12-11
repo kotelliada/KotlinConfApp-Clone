@@ -10,3 +10,6 @@ annotation class DefaultDispatcher
 
 @Qualifier
 annotation class ServerUrl
+
+@Qualifier
+annotation class Year

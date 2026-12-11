@@ -1,12 +1,13 @@
 package io.kotelliada.kotlinconf.network
 
 import co.touchlab.kermit.Logger
-import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import io.kotelliada.kotlinconf.Conference
 import io.kotelliada.kotlinconf.ConferenceInfo
 import io.kotelliada.kotlinconf.di.ServerUrl
+import io.kotelliada.kotlinconf.di.Year
+import io.kotelliada.kotlinconf.di.YearlyScope
 import io.kotelliada.kotlinconf.utils.Result
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -21,12 +22,12 @@ import io.ktor.http.encodedPath
 import io.ktor.http.takeFrom
 
 @Inject
-@SingleIn(AppScope::class)
+@SingleIn(YearlyScope::class)
 class YearlyApi(
     private val httpClient: HttpClient,
     @ServerUrl private val baseUrl: String,
     private val globalLogger: Logger,
-    private val year: Int = 2026
+    @Year private val year: Int
 ) {
     private val logger = globalLogger.withTag("YearlyApi")
 

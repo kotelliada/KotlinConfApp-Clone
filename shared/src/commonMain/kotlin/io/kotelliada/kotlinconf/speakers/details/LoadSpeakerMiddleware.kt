@@ -1,7 +1,7 @@
 package io.kotelliada.kotlinconf.speakers.details
 
-import io.kotelliada.kotlinconf.ConferenceService
 import io.kotelliada.kotlinconf.SpeakerId
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.utils.Result
 import io.kotelliada.mvi.Middleware
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.flow
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoadSpeakerMiddleware(
-    private val conferenceService: ConferenceService,
+    private val yearlyService: YearlyService,
     private val speakerId: SpeakerId
 ) : Middleware<SpeakerDetailsComponent.Action, UiState, SpeakerDetailsComponent.Effect> {
 
@@ -29,7 +29,7 @@ class LoadSpeakerMiddleware(
             }
             .flatMapLatest {
                 flow {
-                    val speakersResult = conferenceService.fetchSpeakers()
+                    val speakersResult = yearlyService.fetchSpeakers()
 
                     if (speakersResult is Result.Success) {
                         val speaker = speakersResult.value.first { it.id == speakerId }

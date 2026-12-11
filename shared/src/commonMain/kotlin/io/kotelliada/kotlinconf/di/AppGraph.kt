@@ -23,6 +23,8 @@ interface AppGraph {
 
     val mainDispatcher: MainCoroutineDispatcher
 
+    val yearlyGraphFactory: YearlyGraph.Factory
+
     @DependencyGraph.Factory
     interface Factory {
         fun create(

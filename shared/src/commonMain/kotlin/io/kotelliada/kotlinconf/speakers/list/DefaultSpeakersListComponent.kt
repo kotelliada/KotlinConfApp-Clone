@@ -3,8 +3,8 @@ package io.kotelliada.kotlinconf.speakers.list
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
-import io.kotelliada.kotlinconf.ConferenceService
 import io.kotelliada.kotlinconf.SpeakerId
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.ui.components.MainHeaderContainerState
 import io.kotelliada.mvi.Reducer
 import io.kotelliada.mvi.Store
@@ -19,7 +19,7 @@ class DefaultSpeakersListComponent(
     componentContext: ComponentContext,
     private val mainDispatcher: MainCoroutineDispatcher,
     defaultDispatcher: CoroutineDispatcher,
-    private val conferenceService: ConferenceService,
+    private val yearlyService: YearlyService,
     private val onSpeakerClick: (SpeakerId) -> Unit
 ): ComponentContext by componentContext, SpeakersListComponent {
 
@@ -27,7 +27,7 @@ class DefaultSpeakersListComponent(
         RetainedLogic(
             mainDispatcher = mainDispatcher,
             defaultDispatcher = defaultDispatcher,
-            conferenceService = conferenceService
+            yearlyService = yearlyService
         )
     }
 
@@ -61,7 +61,7 @@ class DefaultSpeakersListComponent(
 private class RetainedLogic(
     mainDispatcher: MainCoroutineDispatcher,
     defaultDispatcher: CoroutineDispatcher,
-    conferenceService: ConferenceService
+    yearlyService: YearlyService
 ) : InstanceKeeper.Instance {
 
     val coroutineScope = CoroutineScope(mainDispatcher.immediate + SupervisorJob())
@@ -69,7 +69,7 @@ private class RetainedLogic(
     val store = Store(
         reducer = SpeakersListReducer(),
         middlewares = listOf(
-            LoadSpeakersMiddleware(conferenceService),
+            LoadSpeakersMiddleware(yearlyService),
             SearchSpeakersMiddleware(defaultDispatcher)
         ),
         coroutineScope = coroutineScope,

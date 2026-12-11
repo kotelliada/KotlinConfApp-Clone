@@ -11,7 +11,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
 import com.arkivanov.essenty.lifecycle.Lifecycle
-import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.privacynotice.details.DefaultPrivacyNoticeDetailsComponent
 import io.kotelliada.kotlinconf.privacynotice.details.PrivacyNoticeDetailsComponent
 import io.kotelliada.kotlinconf.privacynotice.main.DefaultPrivacyNoticeMainComponent
@@ -20,7 +20,6 @@ import io.kotelliada.mvi.Reducer
 import io.kotelliada.mvi.Store
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.coroutines.SupervisorJob
@@ -31,7 +30,7 @@ import kotlinx.serialization.Serializable
 
 class DefaultPrivacyNoticeComponent(
     componentContext: ComponentContext,
-    private val conferenceService: ConferenceService,
+    private val yearlyService: YearlyService,
     private val mainDispatcher: MainCoroutineDispatcher,
     private val defaultDispatcher: CoroutineDispatcher,
     private val globalLogger: Logger,
@@ -45,7 +44,7 @@ class DefaultPrivacyNoticeComponent(
     private val logger = globalLogger.withTag("PrivacyNoticeComponent")
 
     private val retainedLogic = instanceKeeper.getOrCreate {
-        RetainedLogic(mainDispatcher, logger, conferenceService)
+        RetainedLogic(mainDispatcher, logger, yearlyService)
     }
 
     override val childStack: Value<ChildStack<*, PrivacyNoticeComponent.Child>> =
@@ -128,7 +127,7 @@ class DefaultPrivacyNoticeComponent(
     ): PrivacyNoticeDetailsComponent {
         return DefaultPrivacyNoticeDetailsComponent(
             componentContext = componentContext,
-            conferenceService = conferenceService,
+            yearlyService = yearlyService,
             mainDispatcher = mainDispatcher,
             defaultDispatcher = defaultDispatcher,
             globalLogger = globalLogger,
@@ -146,11 +145,10 @@ class DefaultPrivacyNoticeComponent(
     }
 }
 
-@OptIn(ExperimentalCoroutinesApi::class)
 private class RetainedLogic(
     mainDispatcher: MainCoroutineDispatcher,
     logger: Logger,
-    conferenceService: ConferenceService,
+    yearlyService: YearlyService,
 ) : InstanceKeeper.Instance {
 
     val coroutineScope = CoroutineScope(mainDispatcher.immediate + SupervisorJob())
@@ -158,8 +156,8 @@ private class RetainedLogic(
     val store = Store(
         reducer = PrivacyNoticeReducer(),
         middlewares = listOf(
-            LoadPrivacyNoticeMiddleware(conferenceService),
-            AcceptPrivacyNoticeMiddleware(conferenceService),
+            LoadPrivacyNoticeMiddleware(yearlyService),
+            AcceptPrivacyNoticeMiddleware(yearlyService),
             RejectPrivacyNoticeMiddleware()
         ),
         coroutineScope = coroutineScope,

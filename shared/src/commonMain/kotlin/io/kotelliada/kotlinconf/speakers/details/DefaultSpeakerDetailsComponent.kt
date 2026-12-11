@@ -3,8 +3,8 @@ package io.kotelliada.kotlinconf.speakers.details
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
-import io.kotelliada.kotlinconf.ConferenceService
 import io.kotelliada.kotlinconf.SpeakerId
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.mvi.Reducer
 import io.kotelliada.mvi.Store
 import kotlinx.coroutines.CoroutineScope
@@ -17,14 +17,14 @@ class DefaultSpeakerDetailsComponent(
     componentContext: ComponentContext,
     private val speakerId: SpeakerId,
     private val mainDispatcher: MainCoroutineDispatcher,
-    private val conferenceService: ConferenceService,
+    private val yearlyService: YearlyService,
     private val onBackClick: () -> Unit
 ): ComponentContext by componentContext, SpeakerDetailsComponent {
 
     private val retainedLogic = instanceKeeper.getOrCreate {
         RetainedLogic(
             mainDispatcher = mainDispatcher,
-            conferenceService = conferenceService,
+            yearlyService = yearlyService,
             speakerId = speakerId
         )
     }
@@ -43,14 +43,14 @@ class DefaultSpeakerDetailsComponent(
 
 private class RetainedLogic(
     mainDispatcher: MainCoroutineDispatcher,
-    conferenceService: ConferenceService,
+    yearlyService: YearlyService,
     speakerId: SpeakerId
 ) : InstanceKeeper.Instance {
     val coroutineScope = CoroutineScope(mainDispatcher.immediate + SupervisorJob())
 
     val store = Store(
         reducer = SpeakerDetailsReducer(),
-        middlewares = listOf(LoadSpeakerMiddleware(conferenceService, speakerId)),
+        middlewares = listOf(LoadSpeakerMiddleware(yearlyService, speakerId)),
         coroutineScope = coroutineScope,
         mainDispatcher = mainDispatcher,
         initialState = UiState(isLoading = true)

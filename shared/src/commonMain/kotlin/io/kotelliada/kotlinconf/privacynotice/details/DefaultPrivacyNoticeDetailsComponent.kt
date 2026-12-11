@@ -6,7 +6,7 @@ import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
 import com.mikepenz.markdown.model.State
 import com.mikepenz.markdown.model.parseMarkdownFlow
-import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.YearlyService
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -24,14 +24,14 @@ class DefaultPrivacyNoticeDetailsComponent(
     mainDispatcher: MainCoroutineDispatcher,
     defaultDispatcher: CoroutineDispatcher,
     globalLogger: Logger,
-    private val conferenceService: ConferenceService,
+    private val yearlyService: YearlyService,
     private val onBackButton: () -> Unit
 ) : ComponentContext by componentContext, PrivacyNoticeDetailsComponent {
 
     private val logger = globalLogger.withTag("PrivacyNoticeDetailsComponent")
 
     private val retainedLogic = instanceKeeper.getOrCreate {
-        RetainedLogic(conferenceService, mainDispatcher, defaultDispatcher)
+        RetainedLogic(yearlyService, mainDispatcher, defaultDispatcher)
     }
 
     override val uiState: StateFlow<State> = retainedLogic.uiState
@@ -43,7 +43,7 @@ class DefaultPrivacyNoticeDetailsComponent(
 
 @OptIn(ExperimentalCoroutinesApi::class)
 private class RetainedLogic(
-    conferenceService: ConferenceService,
+    yearlyService: YearlyService,
     mainDispatcher: MainCoroutineDispatcher,
     defaultDispatcher: CoroutineDispatcher
 ) : InstanceKeeper.Instance {
@@ -51,7 +51,7 @@ private class RetainedLogic(
     val coroutineScope = CoroutineScope(mainDispatcher.immediate + SupervisorJob())
 
     val uiState: StateFlow<State> =
-        conferenceService.observeAsset("documents/app-privacy-notice.md")
+        yearlyService.observeAsset("documents/app-privacy-notice.md")
             .flatMapLatest { privacyNotice ->
                 parseMarkdownFlow(privacyNotice)
             }

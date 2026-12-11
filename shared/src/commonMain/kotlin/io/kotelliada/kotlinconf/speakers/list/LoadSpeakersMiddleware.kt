@@ -1,6 +1,6 @@
 package io.kotelliada.kotlinconf.speakers.list
 
-import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.utils.Result
 import io.kotelliada.mvi.Middleware
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flow
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LoadSpeakersMiddleware(
-    private val conferenceService: ConferenceService
+    private val yearlyService: YearlyService
 ) : Middleware<SpeakersListComponent.Action, UiState, SpeakersListComponent.Effect> {
 
     override fun bind(
@@ -29,7 +29,7 @@ class LoadSpeakersMiddleware(
                 flow {
                     emit(SpeakersListComponent.InternalAction.LoadSpeakersStarted())
 
-                    val speakersResult = conferenceService.fetchSpeakers()
+                    val speakersResult = yearlyService.fetchSpeakers()
 
                     if (speakersResult is Result.Success) {
                         emit(SpeakersListComponent.InternalAction.LoadSpeakersSuccess(speakersResult.value))

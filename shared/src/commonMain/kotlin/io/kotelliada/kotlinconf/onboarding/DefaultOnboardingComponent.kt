@@ -9,6 +9,7 @@ import com.arkivanov.decompose.value.Value
 import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
 import io.kotelliada.kotlinconf.ConferenceService
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.privacynotice.DefaultPrivacyNoticeComponent
 import io.kotelliada.kotlinconf.privacynotice.PrivacyNoticeComponent
 import kotlinx.coroutines.CoroutineDispatcher
@@ -23,6 +24,7 @@ class DefaultOnboardingComponent(
     componentContext: ComponentContext,
     private val onOnboardingCompleted: () -> Unit,
     private val conferenceService: ConferenceService,
+    private val yearlyService: YearlyService,
     private val mainDispatcher: MainCoroutineDispatcher,
     private val defaultDispatcher: CoroutineDispatcher,
     private val globalLogger: Logger
@@ -69,7 +71,7 @@ class DefaultOnboardingComponent(
             onAppTermsOfUse = {
                 // TODO: Implement
             },
-            conferenceService = conferenceService,
+            yearlyService = yearlyService,
             mainDispatcher = mainDispatcher,
             globalLogger = globalLogger,
             defaultDispatcher = defaultDispatcher,
