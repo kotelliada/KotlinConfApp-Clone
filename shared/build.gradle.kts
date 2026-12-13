@@ -83,6 +83,8 @@ kotlin {
 
             implementation(libs.doistx.normalize)
             implementation(libs.kotlinx.datetime)
+
+            implementation(projects.mvi)
         }
 
         commonTest.dependencies {
