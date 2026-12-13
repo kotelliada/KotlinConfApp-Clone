@@ -70,8 +70,10 @@ class DefaultRootComponent(
     private fun createHomeComponent(componentContext: ComponentContext): HomeComponent {
         return DefaultHomeComponent(
             componentContext = componentContext,
-            appGraph = appGraph,
-            yearlyGraph = yearlyGraphHolder.getOrCreate(yearHolder, appGraph)
+            globalLogger = appGraph.globalLogger,
+            mainDispatcher = appGraph.mainDispatcher,
+            defaultDispatcher = appGraph.defaultDispatcher,
+            yearlyService = yearlyGraphHolder.getOrCreate(yearHolder, appGraph).yearlyService
         )
     }
 
@@ -97,7 +99,8 @@ class DefaultRootComponent(
     ): AppInitializationComponent {
         return DefaultAppInitializationComponent(
             componentContext = componentContext,
-            appGraph = appGraph,
+            mainDispatcher = appGraph.mainDispatcher,
+            conferenceService = appGraph.conferenceService,
             appConfigLoaded = { currentYear, isOnboardingComplete ->
                 yearHolder = YearHolder(currentYear)
                 val yearlyGraph = appGraph.yearlyGraphFactory.createYearlyGraph(currentYear)

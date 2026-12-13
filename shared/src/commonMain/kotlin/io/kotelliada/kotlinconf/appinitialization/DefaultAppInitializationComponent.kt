@@ -5,7 +5,6 @@ import com.arkivanov.essenty.instancekeeper.InstanceKeeper
 import com.arkivanov.essenty.instancekeeper.getOrCreate
 import com.arkivanov.essenty.lifecycle.Lifecycle
 import io.kotelliada.kotlinconf.ConferenceService
-import io.kotelliada.kotlinconf.di.AppGraph
 import io.kotelliada.mvi.Reducer
 import io.kotelliada.mvi.Store
 import kotlinx.coroutines.CoroutineScope
@@ -19,13 +18,14 @@ import kotlinx.coroutines.launch
 class DefaultAppInitializationComponent(
     componentContext: ComponentContext,
     appConfigLoaded: (Int, Boolean) -> Unit,
-    private val appGraph: AppGraph
+    mainDispatcher: MainCoroutineDispatcher,
+    conferenceService: ConferenceService
 ) : ComponentContext by componentContext, AppInitializationComponent {
 
     private val retainedLogic = instanceKeeper.getOrCreate {
         RetainedLogic(
-            mainDispatcher = appGraph.mainDispatcher,
-            conferenceService = appGraph.conferenceService
+            mainDispatcher = mainDispatcher,
+            conferenceService = conferenceService
         )
     }
 

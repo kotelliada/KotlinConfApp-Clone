@@ -1,13 +1,13 @@
 package io.kotelliada.kotlinconf.home
 
+import co.touchlab.kermit.Logger
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.bringToFront
 import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.value.Value
-import io.kotelliada.kotlinconf.di.AppGraph
-import io.kotelliada.kotlinconf.di.YearlyGraph
+import io.kotelliada.kotlinconf.YearlyService
 import io.kotelliada.kotlinconf.info.DefaultInfoComponent
 import io.kotelliada.kotlinconf.info.InfoComponent
 import io.kotelliada.kotlinconf.speakers.DefaultSpeakersComponent
@@ -18,15 +18,19 @@ import io.kotelliada.kotlinconf.ui.components.idKodee
 import io.kotelliada.kotlinconf.ui.components.idMap
 import io.kotelliada.kotlinconf.ui.components.idSchedule
 import io.kotelliada.kotlinconf.ui.components.idSpeakers
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.serialization.Serializable
 
 class DefaultHomeComponent(
     componentContext: ComponentContext,
-    private val appGraph: AppGraph,
-    private val yearlyGraph: YearlyGraph,
+    globalLogger: Logger,
+    private val mainDispatcher: MainCoroutineDispatcher,
+    private val defaultDispatcher: CoroutineDispatcher,
+    private val yearlyService: YearlyService
 ) : HomeComponent, ComponentContext by componentContext {
 
-    private val logger = appGraph.globalLogger.withTag("HomeComponent")
+    private val logger = globalLogger.withTag("HomeComponent")
 
     private val navigation = StackNavigation<Config>()
 
@@ -78,9 +82,9 @@ class DefaultHomeComponent(
     ): SpeakersComponent {
         return DefaultSpeakersComponent(
             componentContext = componentContext,
-            mainDispatcher = appGraph.mainDispatcher,
-            defaultDispatcher = appGraph.defaultDispatcher,
-            yearlyService = yearlyGraph.yearlyService
+            mainDispatcher = mainDispatcher,
+            defaultDispatcher = defaultDispatcher,
+            yearlyService = yearlyService
         )
     }
 
