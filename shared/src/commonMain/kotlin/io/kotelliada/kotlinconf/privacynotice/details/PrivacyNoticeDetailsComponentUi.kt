@@ -15,10 +15,11 @@ import io.kotelliada.kotlinconf.ui.components.HorizontalDivider
 import io.kotelliada.kotlinconf.ui.components.MainHeaderTitleBar
 import io.kotelliada.kotlinconf.ui.components.MarkdownView
 import io.kotelliada.kotlinconf.ui.components.TopMenuButton
+import io.kotelliada.kotlinconf.ui.generated.resources.UiRes
+import io.kotelliada.kotlinconf.ui.generated.resources.arrow_left_24
 import io.kotelliada.kotlinconf.ui.theme.KotlinConfTheme
 import io.kotelliada.kotlinconf.ui.theme.PreviewHelper
 import kotlinconfclone.shared.generated.resources.Res
-import kotlinconfclone.shared.generated.resources.arrow_left_24
 import kotlinconfclone.shared.generated.resources.privacy_notice_back
 import kotlinconfclone.shared.generated.resources.privacy_notice_title
 import org.jetbrains.compose.resources.stringResource
@@ -35,7 +36,7 @@ fun PrivacyNoticeDetailsComponentUi(
             title = stringResource(Res.string.privacy_notice_title),
             startContent = {
                 TopMenuButton(
-                    icon = Res.drawable.arrow_left_24,
+                    icon = UiRes.drawable.arrow_left_24,
                     contentDescription = stringResource(Res.string.privacy_notice_back),
                     onClick = { component.onBackButtonClicked() }
                 )

@@ -28,10 +28,11 @@ import io.kotelliada.kotlinconf.ui.components.NormalErrorWithLoading
 import io.kotelliada.kotlinconf.ui.components.SpeakerAvatar
 import io.kotelliada.kotlinconf.ui.components.Text
 import io.kotelliada.kotlinconf.ui.components.TopMenuButton
+import io.kotelliada.kotlinconf.ui.generated.resources.UiRes
+import io.kotelliada.kotlinconf.ui.generated.resources.arrow_left_24
 import io.kotelliada.kotlinconf.ui.theme.KotlinConfTheme
 import io.kotelliada.kotlinconf.ui.theme.PreviewHelper
 import kotlinconfclone.shared.generated.resources.Res
-import kotlinconfclone.shared.generated.resources.arrow_left_24
 import kotlinconfclone.shared.generated.resources.main_header_back
 import kotlinconfclone.shared.generated.resources.speaker_detail_title
 import org.jetbrains.compose.resources.stringResource
@@ -52,7 +53,7 @@ fun SpeakerDetailsComponentUi(
             title = stringResource(Res.string.speaker_detail_title),
             startContent = {
                 TopMenuButton(
-                    icon = Res.drawable.arrow_left_24,
+                    icon = UiRes.drawable.arrow_left_24,
                     contentDescription = stringResource(Res.string.main_header_back),
                     onClick = { component.onBackClicked() }
                 )

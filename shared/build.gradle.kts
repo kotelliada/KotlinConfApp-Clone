@@ -85,6 +85,7 @@ kotlin {
             implementation(libs.kotlinx.datetime)
 
             implementation(projects.mvi)
+            implementation(projects.designSystem)
         }
 
         commonTest.dependencies {

@@ -15,10 +15,11 @@ import androidx.compose.ui.unit.dp
 import io.kotelliada.kotlinconf.ui.components.Action
 import io.kotelliada.kotlinconf.ui.components.ActionSize
 import io.kotelliada.kotlinconf.ui.components.Text
+import io.kotelliada.kotlinconf.ui.generated.resources.UiRes
+import io.kotelliada.kotlinconf.ui.generated.resources.arrow_right_24
 import io.kotelliada.kotlinconf.ui.theme.KotlinConfTheme
 import io.kotelliada.kotlinconf.ui.theme.PreviewHelper
 import kotlinconfclone.shared.generated.resources.Res
-import kotlinconfclone.shared.generated.resources.arrow_right_24
 import kotlinconfclone.shared.generated.resources.kodee_privacy
 import kotlinconfclone.shared.generated.resources.privacy_notice_description
 import kotlinconfclone.shared.generated.resources.privacy_notice_read_action
@@ -57,7 +58,7 @@ fun PrivacyNoticeMainComponentUi(
 
         Action(
             label = stringResource(Res.string.privacy_notice_read_action),
-            icon = Res.drawable.arrow_right_24,
+            icon = UiRes.drawable.arrow_right_24,
             size = ActionSize.Large,
             enabled = true,
             onClick = { component.onReadPrivacyNoticeClicked() }

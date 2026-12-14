@@ -40,11 +40,12 @@ import io.kotelliada.kotlinconf.ui.components.NormalErrorWithLoading
 import io.kotelliada.kotlinconf.ui.components.SpeakerCard
 import io.kotelliada.kotlinconf.ui.components.Text
 import io.kotelliada.kotlinconf.ui.components.TopMenuButton
+import io.kotelliada.kotlinconf.ui.generated.resources.UiRes
+import io.kotelliada.kotlinconf.ui.generated.resources.search_24
 import io.kotelliada.kotlinconf.ui.theme.KotlinConfTheme
 import io.kotelliada.kotlinconf.ui.theme.PreviewHelper
 import kotlinconfclone.shared.generated.resources.Res
 import kotlinconfclone.shared.generated.resources.main_header_search_hint
-import kotlinconfclone.shared.generated.resources.search_24
 import kotlinconfclone.shared.generated.resources.speakers_number_of_results
 import kotlinconfclone.shared.generated.resources.speakers_title
 import org.jetbrains.compose.resources.pluralStringResource
@@ -83,7 +84,7 @@ fun SpeakersListComponentUi(
                     title = stringResource(Res.string.speakers_title),
                     endContent = {
                         TopMenuButton(
-                            icon = Res.drawable.search_24,
+                            icon = UiRes.drawable.search_24,
                             onClick = { component.onSearchClicked() },
                             contentDescription = stringResource(Res.string.main_header_search_hint)
                         )

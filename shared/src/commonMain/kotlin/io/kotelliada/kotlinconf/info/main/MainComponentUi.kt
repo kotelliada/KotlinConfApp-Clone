@@ -19,10 +19,11 @@ import io.kotelliada.kotlinconf.ui.components.HorizontalDivider
 import io.kotelliada.kotlinconf.ui.components.MainHeaderTitleBar
 import io.kotelliada.kotlinconf.ui.components.PageMenuItem
 import io.kotelliada.kotlinconf.ui.components.SocialSquare
+import io.kotelliada.kotlinconf.ui.generated.resources.UiRes
+import io.kotelliada.kotlinconf.ui.generated.resources.arrow_up_right_24
 import io.kotelliada.kotlinconf.ui.theme.KotlinConfTheme
 import io.kotelliada.kotlinconf.ui.theme.PreviewHelper
 import kotlinconfclone.shared.generated.resources.Res
-import kotlinconfclone.shared.generated.resources.arrow_up_right_24
 import kotlinconfclone.shared.generated.resources.bluesky
 import kotlinconfclone.shared.generated.resources.info_link_about_app
 import kotlinconfclone.shared.generated.resources.info_link_about_conf
@@ -78,7 +79,7 @@ fun MainComponentUi(
             PageMenuItem(
                 label = stringResource(Res.string.info_link_how_to_find_venue),
                 onClick = {},
-                drawableEnd = Res.drawable.arrow_up_right_24
+                drawableEnd = UiRes.drawable.arrow_up_right_24
             )
 
             PageMenuItem(
